@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python caches and bytecode
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# OS metadata
+**/.DS_Store
+.DS_Store
+
+# Sensitive and large files
+firebase.json
+.env
+static/dados.json
+lapec_firestore_*.json

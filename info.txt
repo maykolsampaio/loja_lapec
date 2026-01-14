@@ -1,0 +1,13 @@
+Elabore uma atividade para desenvolver um sistema em flask de mini loja e-commerce para o que seja implementado um login básico que utilize funcionalidades de sessão e de permissões de acesso a rotas se tiver logado ou não ou se for permitido para certos usuários logados e outros não.
+A atividade deverá ter pelo menos a tela de login, uma tela home, uma tela de admin
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=dark_mode" />
+<span class="material-symbols-outlined">
+dark_mode
+</span>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=light_mode" />
+<span class="material-symbols-outlined">
+light_mode
+</span>

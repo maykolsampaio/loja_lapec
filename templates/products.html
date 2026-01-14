@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block content %}
+<h1>{% if current_lang == 'pt' %}Nossos Produtos{% else %}Our Products{% endif %}</h1>
+
+<div class="product-grid">
+    {% for id, product in products.items() %}
+    <div class="product-card">
+        <img src="{{ product.thumbnail.url }}" alt="{{ product.name }}" class="product-image">
+        <div class="category">{{ product.categoryId }}</div>
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description }}</p>
+        <div class="price">R$ {{ product.price|round(2) }}</div>
+        <!-- Seletor de Quantidade -->
+        <form action="{{ url_for('add_to_cart', product_id=id) }}" method="POST" class="add-to-cart-form">
+            <div class="quantity-wrapper">
+                <p><small>Estoque: {{ product.quantity }}</small></p>
+                <div class="quantity-selector">
+                    <button type="button" class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                    <input type="number" name="quantity" value="1" min="1" max="{{ product.quantity }}"
+                        class="qty-input" readonly>
+                    <button type="button" class="qty-btn"
+                        onclick="updateQuantity(this, 1, {{ product.quantity }})">+</button>
+                </div>
+            </div>
+
+            {% if product.quantity > 0 %}
+            <button type="submit" class="btn">Adicionar</button>
+            {% else %}
+            <span style="color: red;">Esgotado</span>
+            {% endif %}
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    function updateQuantity(btn, change, max) {
+        const container = btn.parentElement;
+        const input = container.querySelector('.qty-input');
+        let value = parseInt(input.value);
+        let newValue = value + change;
+
+        if (newValue < 1) newValue = 1;
+        if (max && newValue > max) newValue = max;
+
+        input.value = newValue;
+    }
+</script>
+{% endblock %}

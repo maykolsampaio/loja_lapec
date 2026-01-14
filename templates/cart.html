@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrinho de Compras{% endblock %}
+
+{% block content %}
+    <h2>Carrinho</h2>
+    {% if cart_items %}
+        <table>
+            <thead>
+                <tr><th>Imagem</th><th>Produto</th><th>Preço</th><th>Qtd</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            {% if item.image %}
+                                <img src="{{ item.image }}" alt="{{ item.name }}" class="cart-image">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ item.name }}</td>
+                        <td>R$ {{ item.price|round(2) }}</td>
+                        <td>{{ item.qty }}</td>
+                        <td>R$ {{ item.subtotal|round(2) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3>Total: R$ {{ total|round(2) }}</h3>
+
+        <a href="{{ url_for('checkout') }}">Finalizar Compra</a>
+    {% else %}
+        <p>Seu carrinho está vazio.</p>
+    {% endif %}
+
+    <h2>Detalhes de Entrega e Pagamento (Cookies)</h2>
+    <form method="POST" action="{{ url_for('save_details') }}">
+        <label for="shipping">Endereço de Entrega:</label>
+        <input type="text" name="shipping" value="{{ shipping_address or '' }}" required><br>
+
+        <label for="payment">Método de Pagamento:</label>
+        <input type="text" name="payment" value="{{ payment_method or '' }}" required><br>
+        
+        <button type="submit">Salvar Detalhes (Cookies)</button>
+    </form>
+    
+    {% if shipping_address or payment_method %}
+        <p>Endereço salvo (cookie): {{ shipping_address }}</p>
+        <p>Pagamento salvo (cookie): {{ payment_method }}</p>
+    {% endif %}
+{% endblock %}
