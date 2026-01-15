@@ -1,4 +1,4 @@
-from flask import Flask, session, redirect, url_for, request, render_template, make_response, flash, get_flashed_messages
+from flask import Flask, session, redirect, url_for, request, render_template, flash
 import os
 import json
 import firebase_admin
@@ -6,7 +6,6 @@ from firebase_admin import credentials
 from firebase_admin import firestore
 
 SERVICE_ACCOUNT_PATH = "firebase.json"
-SEED_PATH = "dados.json"
 
 # Use a service account.
 cred = credentials.Certificate(SERVICE_ACCOUNT_PATH)
@@ -21,43 +20,40 @@ app = Flask(__name__)
 app.secret_key = os.urandom(24) # Usamos urandom para simular uma chave secreta forte
 
 def load_products():
-    filepath = os.path.join(os.path.dirname(__file__), 'static', 'dados.json')
-    with open(filepath, 'r', encoding='utf-8') as f:
-        data = json.load(f)
-    # New JSON structure: access 'products' list and map by ID
-    products_list = data.get('products', [])
-    inventory_list = data.get('inventory', [])
+    try:
+        # Busca todos os produtos da coleção 'products'
+        products_ref = db.collection('products')
+        products_docs = products_ref.stream()
+        
+        # Busca todos os itens de inventário da coleção 'inventory'
+        inventory_ref = db.collection('inventory')
+        inventory_docs = inventory_ref.stream()
+        
+        # Cria um dicionário de inventário: productId -> quantity
+        inventory = {}
+        for doc in inventory_docs:
+            data = doc.to_dict()
+            product_id = data.get('productId')
+            if product_id:
+                inventory[str(product_id)] = data.get('quantity', 0)
+        
+        # Cria o dicionário de produtos com quantidade do inventário
+        products = {}
+        for doc in products_docs:
+            product_data = doc.to_dict()
+            product_id = product_data.get('id')
+            if product_id:
+                # Adiciona a quantidade do inventário ao produto
+                product_data['quantity'] = inventory.get(str(product_id), 0)
+                products[int(product_id)] = product_data
+        
+        return products
     
-    # Create inventory map: productId -> quantity
-    # Note: productId in inventory is likely string, matching product['id'] string or int handling
-    inventory_map = {}
-    for item in inventory_list:
-        p_id = item.get('productId')
-        qty = item.get('quantity', 0)
-        if p_id is not None:
-             inventory_map[str(p_id)] = qty
-             
-    products_dict = {}
-    for p in products_list:
-        if 'id' in p:
-            p_id_int = int(p['id'])
-            # Add quantity from inventory, matching by string ID usually found in JSON
-            p['quantity'] = inventory_map.get(str(p['id']), 0)
-            
-            # Map new thumbnail structure to legacy 'image' key for templates
-            if 'thumbnail' in p and 'url' in p['thumbnail']:
-                p['image'] = p['thumbnail']['url']
-            elif 'images' in p and len(p['images']) > 0:
-                 # Fallback for old structure just in case
-                p['image'] = p['images'][0]['url']
-            else:
-                p['image'] = 'https://placehold.co/300x300?text=No+Image'
+    except Exception as e:
+        print(f"Erro ao carregar produtos do Firestore: {e}")
+        return {}
 
-            products_dict[p_id_int] = p
-            
-    return products_dict
-
-PRODUCTS = load_products()
+# PRODUCTS agora é carregado dinamicamente do Firestore em cada requisição
 
 # --- Rota de Configurações (Idioma e Tema) ---
 @app.route('/settings/language/<lang>')
@@ -69,26 +65,23 @@ def set_language(lang):
 
 @app.route('/settings/theme/<theme>')
 def set_theme(theme):
-    # Configura o tema e o armazena em um cookie (Make Response é necessário para configurar cookies)
-    response = make_response(redirect(url_for('index')))
-    
-    # max_age é o tempo de expiração do cookie em segundos (ex: 30 dias)
-    # Cookies são utilizados aqui para persistir dados de preferência do cliente [1, 2]
-    response.set_cookie('theme', theme, max_age=30*24*60*60)
+    # Armazena o tema na sessão (similar ao idioma)
+    session['theme'] = theme
     flash("Tema atualizado com sucesso.", 'info')
-    return response
+    return redirect(url_for('index'))
 
 # --- Rotas Principais ---
 @app.route('/')
 def index():
-    # Obtém o tema do cookie, se existir, senão usa 'light' como padrão
-    theme = request.cookies.get('theme', 'dark') # Acesso aos cookies diretamente via request.cookies [1]
+    # Obtém o tema da sessão, se existir, senão usa 'dark' como padrão
+    theme = session.get('theme', 'dark')
     
     # Obtém o idioma da sessão, se existir, senão usa 'pt' como padrão
     lang = session.get('language', 'pt')
 
-    # Exibe a página inicial com os produtos, passando as preferências
-    return render_template('index.html', products=PRODUCTS, current_theme=theme, current_lang=lang)
+    # Carrega produtos do Firestore e exibe a página inicial
+    products = load_products()
+    return render_template('index.html', products=products, current_theme=theme, current_lang=lang)
 
 # --- Rotas de Autenticação (Sessões e Flash) ---
 @app.route('/login', methods=['GET', 'POST'])
@@ -126,9 +119,12 @@ def add_to_cart(product_id):
     # Obtém a quantidade do formulário (padrão 1)
     quantity = int(request.form.get('quantity', 1))
     # Adiciona item ao carrinho (armazenado na sessão)
-    product = PRODUCTS.get(product_id)
+    products = load_products()
+    product = products.get(product_id)
     if product:
-        session['cart'][product_id] = session['cart'].get(product_id, 0) + quantity
+        # Converte product_id para string para consistência no session storage
+        cart_key = str(product_id)
+        session['cart'][cart_key] = session['cart'].get(cart_key, 0) + quantity
         flash(f'{quantity}x {product["name"]} adicionado(s) ao carrinho.', 'info')
     # Redireciona de volta para a página de onde veio (simulação)
     return redirect(url_for('index'))
@@ -138,18 +134,28 @@ def view_cart():
     cart_items = []
     total = 0
     cart = session.get('cart', {})
+    products = load_products()
     
     for id, qty in cart.items():
-        if id in PRODUCTS:
-            item = PRODUCTS[id]
+        # Converte id de string para int para buscar no dicionário products
+        product_id = int(id)
+        if product_id in products:
+            item = products[product_id]
             subtotal = item['price'] * qty
-            cart_items.append({'name': item['name'], 'qty': qty, 'price': item['price'], 'subtotal': subtotal, 'image': item.get('image')})
+            image_url = item.get('thumbnail', {}).get('url', 'https://placehold.co/300x300?text=No+Image')
+            cart_items.append({
+                'name': item['name'], 
+                'qty': qty, 
+                'price': item['price'], 
+                'subtotal': subtotal, 
+                'image': image_url
+            })
             total += subtotal
     
-    # --- Simulação de Endereço/Pagamento (Cookies) ---
-    # Recupera informações salvas nos cookies [1]
-    shipping_address = request.cookies.get('shipping_address')
-    payment_method = request.cookies.get('payment_method')
+    
+    # Recupera informações salvas na sessão
+    shipping_address = session.get('shipping_address')
+    payment_method = session.get('payment_method')
 
     return render_template('cart.html', cart_items=cart_items, total=total, 
                            shipping_address=shipping_address, payment_method=payment_method)
@@ -161,15 +167,12 @@ def save_details():
     shipping = request.form.get('shipping')
     payment = request.form.get('payment')
     
-    # Cria a resposta antes de definir os cookies [2]
-    response = make_response(redirect(url_for('view_cart')))
-    
-    # Define cookies (usando make_response e set_cookie) [2]
-    response.set_cookie('shipping_address', shipping, max_age=3600) # Expira em 1 hora
-    response.set_cookie('payment_method', payment, max_age=3600) # Expira em 1 hora
+    # Armazena na sessão ao invés de cookies
+    session['shipping_address'] = shipping
+    session['payment_method'] = payment
 
-    flash('Endereço e método de pagamento salvos (via cookies).', 'success')
-    return response
+    flash('Endereço e método de pagamento salvos.', 'success')
+    return redirect(url_for('view_cart'))
 
 # --- Checkout ---
 @app.route('/checkout')

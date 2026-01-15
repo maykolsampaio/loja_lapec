@@ -1,0 +1,476 @@
+{
+  "categories": [
+    {
+      "id": "vestuario",
+      "name": "Vestuário",
+      "slug": "vestuario",
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "id": "acessorios",
+      "name": "Acessórios",
+      "slug": "acessorios",
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "id": "papelaria",
+      "name": "Papelaria",
+      "slug": "papelaria",
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "id": "educacional",
+      "name": "Educacional",
+      "slug": "educacional",
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "id": "diversos",
+      "name": "Diversos",
+      "slug": "diversos",
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Camisa LAPEC Oficial (Manga Curta Lisa)",
+      "slug": "camisa-lapec-oficial",
+      "price": 45.0,
+      "description": "Camisa oficial do Laboratório de Pesquisa e Estudos em Computação.",
+      "categoryId": "vestuario",
+      "active": true,
+      "sku": "CAMISA-LAPEC-OFICIAL",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://i.ibb.co/GvhtH7GD/camisa-lisa-frente-verde.png",
+        "alt": "Camisa LAPEC Oficial"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "options": [
+        { "name": "Cor", "values": ["Verde", "Verde-água", "Azul", "Preto", "Branco", "Cinza"] },
+        { "name": "Tamanho", "values": ["PP", "P", "M", "G", "GG", "GGG"] }
+      ],
+      "stockPolicy": "deny_out_of_stock",
+      "media": [
+        { "id": "front", "type": "image", "url": "https://i.ibb.co/GvhtH7GD/camisa-lisa-frente-verde.png", "alt": "Frente", "order": 1 },
+        { "id": "back", "type": "image", "url": "https://i.ibb.co/S4dHkFJR/camisa-lisa-tras-verde.png", "alt": "Costas", "order": 2 }
+      ],
+      "variants": [
+        {
+          "id": "verde-pp",
+          "optionValues": { "Cor": "Verde", "Tamanho": "PP" },
+          "sku": "LAPEC-TSHIRT-VERDE-PP",
+          "price": 45.0,
+          "stock": 8,
+          "media": [
+            { "type": "image", "url": "https://i.ibb.co/GvhtH7GD/camisa-lisa-frente-verde.png", "alt": "Frente Verde", "order": 1 },
+            { "type": "image", "url": "https://i.ibb.co/S4dHkFJR/camisa-lisa-tras-verde.png", "alt": "Costas Verde", "order": 2 }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "2",
+      "name": "Caneca Cerâmica IFPI",
+      "slug": "caneca-ceramica-ifpi",
+      "price": 30.0,
+      "description": "Caneca branca com o brasão do IFPI e logo do LAPEC.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "CANECA-CERAMICA-IFPI",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://i.ibb.co/vCrVh9gB/caneca.png",
+        "alt": "Caneca Cerâmica IFPI"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "/add-all-data-firestore", "alt": "Caneca IFPI", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "3",
+      "name": "Pack Adesivos Dev",
+      "slug": "pack-adesivos-dev",
+      "price": 12.0,
+      "description": "Adesivos variados: Python, IA, Data Science e logo LAPEC.",
+      "categoryId": "papelaria",
+      "active": true,
+      "sku": "PACK-ADESIVOS-DEV",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/e67e22/fff?text=Adesivos",
+        "alt": "Pack Adesivos Dev"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/e67e22/fff?text=Adesivos", "alt": "Adesivos", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "4",
+      "name": "Boné Trucker LAPEC",
+      "slug": "bone-trucker-lapec",
+      "price": 35.0,
+      "description": "Boné estilo trucker com bordado do laboratório.",
+      "categoryId": "vestuario",
+      "active": true,
+      "sku": "BONE-TRUCKER-LAPEC",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://i.ibb.co/tpWvZfVK/bone.png",
+        "alt": "Boné Trucker LAPEC"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/34495e/fff?text=Bone+LAPEC", "alt": "Boné LAPEC", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "5",
+      "name": "Garrafa Térmica 500ml",
+      "slug": "garrafa-termica-500ml",
+      "price": 50.0,
+      "description": "Mantém café quente ou água gelada durante a pesquisa.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "GARRAFA-TERMICA-500ML",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://i.ibb.co/1fZG9SjJ/garrafa.png",
+        "alt": "Garrafa Térmica 500ml"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/3498db/fff?text=Garrafa", "alt": "Garrafa Térmica", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "6",
+      "name": "Chaveiro Binário",
+      "slug": "chaveiro-binario",
+      "price": 15.0,
+      "description": "Chaveiro em acrílico com código binário e logo.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "CHAVEIRO-BINARIO",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://i.ibb.co/JRJTTqWn/chaveiro.png",
+        "alt": "Chaveiro Binário"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/95a5a6/fff?text=Chaveiro", "alt": "Chaveiro Binário", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "8",
+      "name": "Copo Ecológico Fibra",
+      "slug": "copo-ecologico-fibra",
+      "price": 20.0,
+      "description": "Copo sustentável feito de fibra de bambu.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "COPO-ECOLOGICO-FIBRA",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/1abc9c/fff?text=Copo+Eco",
+        "alt": "Copo Ecológico Fibra"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/1abc9c/fff?text=Copo+Eco", "alt": "Copo Ecológico", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "9",
+      "name": "Caneta Metal Premium",
+      "slug": "caneta-metal-premium",
+      "price": 25.0,
+      "description": "Caneta esferográfica de metal com gravação a laser.",
+      "categoryId": "papelaria",
+      "active": true,
+      "sku": "CANETA-METAL-PREMIUM",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/7f8c8d/fff?text=Caneta",
+        "alt": "Caneta Metal Premium"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/7f8c8d/fff?text=Caneta", "alt": "Caneta Metal", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "10",
+      "name": "Mousepad Algoritmos",
+      "slug": "mousepad-algoritmos",
+      "price": 30.0,
+      "description": "Mousepad com cheatsheet de algoritmos de ordenação.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "MOUSEPAD-ALGORITMOS",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/e74c3c/fff?text=Mousepad",
+        "alt": "Mousepad Algoritmos"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/e74c3c/fff?text=Mousepad", "alt": "Mousepad", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "12",
+      "name": "Caderno de Pesquisa",
+      "slug": "caderno-de-pesquisa",
+      "price": 35.0,
+      "description": "Caderno capa dura pautado para anotações de laboratório.",
+      "categoryId": "papelaria",
+      "active": true,
+      "sku": "CADERNO-DE-PESQUISA",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/f1c40f/fff?text=Caderno",
+        "alt": "Caderno de Pesquisa"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/f1c40f/fff?text=Caderno", "alt": "Caderno", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "15",
+      "name": "Mochila Pesquisador",
+      "slug": "mochila-pesquisador",
+      "price": 180.0,
+      "description": "Mochila reforçada com compartimento para notebook.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "MOCHILA-PESQUISADOR",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/2c3e50/fff?text=Mochila",
+        "alt": "Mochila Pesquisador"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/2c3e50/fff?text=Mochila", "alt": "Mochila", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "16",
+      "name": "Cordão Crachá (Lanyard)",
+      "slug": "cordao-cracha-lanyard",
+      "price": 10.0,
+      "description": "Cordão personalizado IFPI/LAPEC para crachá.",
+      "categoryId": "acessorios",
+      "active": true,
+      "sku": "CORDAO-CRACHA-LANYARD",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/2980b9/fff?text=Cordao",
+        "alt": "Cordão Crachá"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/2980b9/fff?text=Cordao", "alt": "Cordão", "order": 1 }
+      ]
+    },
+
+
+    {
+      "id": "18",
+      "name": "Camisa Polo LAPEC",
+      "slug": "camisa-polo-lapec",
+      "price": 60.0,
+      "description": "Camisa polo bordada, ideal para eventos oficiais.",
+      "categoryId": "vestuario",
+      "active": true,
+      "sku": "CAMISA-POLO-LAPEC",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/34495e/fff?text=Polo+LAPEC",
+        "alt": "Camisa Polo LAPEC"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/34495e/fff?text=Polo+LAPEC", "alt": "Polo LAPEC", "order": 1 }
+      ]
+    },
+
+    {
+      "id": "20",
+      "name": "Kit Boas-vindas",
+      "slug": "kit-boas-vindas",
+      "price": 80.0,
+      "description": "Caixa com caneca, adesivos, caneta e bloco de notas.",
+      "categoryId": "diversos",
+      "active": true,
+      "sku": "KIT-BOAS-VINDAS",
+      "digital": false,
+      "thumbnail": {
+        "url": "https://placehold.co/300x300/2ecc71/fff?text=Kit+Welcome",
+        "alt": "Kit Boas-vindas"
+      },
+      "tags": ["LAPEC", "IFPI", "computação", "Piripiri"],
+      "discount": { "active": false, "type": "percent", "value": 0 },
+      "media": [
+        { "id": "main", "type": "image", "url": "https://placehold.co/300x300/2ecc71/fff?text=Kit+Welcome", "alt": "Kit Boas-vindas", "order": 1 }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "productId": "1",
+      "quantity": 504,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "2",
+      "quantity": 50,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "3",
+      "quantity": 200,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "4",
+      "quantity": 40,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "5",
+      "quantity": 30,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "6",
+      "quantity": 150,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "7",
+      "quantity": 999,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "8",
+      "quantity": 80,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "9",
+      "quantity": 60,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "10",
+      "quantity": 45,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "11",
+      "quantity": 70,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "12",
+      "quantity": 55,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "13",
+      "quantity": 300,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "14",
+      "quantity": 999,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "15",
+      "quantity": 15,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "16",
+      "quantity": 200,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "17",
+      "quantity": 150,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "18",
+      "quantity": 25,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "19",
+      "quantity": 20,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    },
+    {
+      "productId": "20",
+      "quantity": 10,
+      "createdAt": "2026-01-08T13:45:10.299349Z",
+      "updatedAt": "2026-01-08T13:45:10.299349Z"
+    }
+  ]
+}

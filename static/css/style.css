@@ -23,6 +23,17 @@ body.dark {
     color: var(--text-color);
 }
 
+/* Theme-specific styles */
+.light {
+    background-color: white;
+    color: black;
+}
+
+.dark {
+    background-color: #333;
+    color: white;
+}
+
 /* Hero Section */
 .hero-section {
     width: 100%;
@@ -118,6 +129,7 @@ body.dark {
     .custom-hero-banner {
         height: auto;
     }
+
     .banner-legend {
         position: relative;
         top: 0;
@@ -379,6 +391,13 @@ footer {
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
 }
 
+/* Dark mode product cards */
+body.dark .product-card {
+    background: #3a3a3a;
+    border-color: #555;
+    color: #f4f4f4;
+}
+
 .product-image {
     max-width: 100%;
     border-radius: 4px;
@@ -449,4 +468,10 @@ footer {
 .qty-input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+/* Out of Stock */
+.out-of-stock {
+    color: red;
+    font-weight: bold;
 }

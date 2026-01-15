@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>{% block title %}E-commerce Flask{% endblock %}</title>
     <!-- Usa url_for para carregar o CSS [13, 14] -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=translate" />
     <link rel="stylesheet"
@@ -13,18 +13,7 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=light_mode" />
 
-    <style>
-        /* CSS simples para temas */
-        .light {
-            background-color: white;
-            color: black;
-        }
 
-        .dark {
-            background-color: #333;
-            color: white;
-        }
-    </style>
 </head>
 <!-- Aplica a classe do tema obtida do cookie -->
 
@@ -54,8 +43,15 @@
                         <a href="{{ url_for('set_language', lang='en') }}">EN</a>
                     </div>
                 </div>
-                <a href="{{ url_for('set_theme', theme='dark') }}"><img src="{{ url_for('static', filename='icons/light_mode.svg') }}" alt="Light Mode"></a>
-                <a href="{{ url_for('set_theme', theme='light') }}"><img src="{{ url_for('static', filename='icons/dark_mode.svg') }}" alt="Dark Mode"></a>
+                {% if current_theme == 'dark' %}
+                <a href="{{ url_for('set_theme', theme='light') }}" title="Mudar para Modo Claro">
+                    <img src="{{ url_for('static', filename='icons/light_mode.svg') }}" alt="Light Mode">
+                </a>
+                {% else %}
+                <a href="{{ url_for('set_theme', theme='dark') }}" title="Mudar para Modo Escuro">
+                    <img src="{{ url_for('static', filename='icons/dark_mode.svg') }}" alt="Dark Mode">
+                </a>
+                {% endif %}
                 <a href="{{ url_for('view_cart') }}" class="cart-icon" title="Carrinho">
                     <!-- SVG Cart Icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"

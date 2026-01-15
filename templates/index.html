@@ -5,7 +5,8 @@
 {% block content %}
 
 <div class="custom-hero-banner">
-<a href="https://ibb.co/zT86kv14"><img src="https://i.ibb.co/G4sHhSX5/products.png" alt="products" border="0" /></a>    <div class="banner-legend">
+    <a href="https://ibb.co/zT86kv14"><img src="https://i.ibb.co/G4sHhSX5/products.png" alt="products" border="0" /></a>
+    <div class="banner-legend">
         <h2>Itens Personalizáveis</h2>
         <ul>
             <li>Camisas Oficiais e Temáticas</li>
@@ -25,7 +26,7 @@
 <div class="product-grid">
     {% for id, product in products.items() %}
     <div class="product-card">
-        <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+        <img src="{{ product.thumbnail.url }}" alt="{{ product.name }}" class="product-image">
         <div class="category">{{ product.category }}</div>
         <h3>{{ product.name }}</h3>
         <p class="description">{{ product.description }}</p>
@@ -46,24 +47,13 @@
             {% if product.quantity > 0 %}
             <button type="submit" class="btn">Adicionar</button>
             {% else %}
-            <span style="color: red;">Esgotado</span>
+            <span class="out-of-stock">Esgotado</span>
             {% endif %}
         </form>
     </div>
     {% endfor %}
 </div>
 
-<script>
-    function updateQuantity(btn, change, max) {
-        const container = btn.parentElement;
-        const input = container.querySelector('.qty-input');
-        let value = parseInt(input.value);
-        let newValue = value + change;
 
-        if (newValue < 1) newValue = 1;
-        if (max && newValue > max) newValue = max;
-
-        input.value = newValue;
-    }
-</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 {% endblock %}
