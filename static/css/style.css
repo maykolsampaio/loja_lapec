@@ -96,7 +96,8 @@ body.dark {
 .banner-legend h2 {
     margin: 0 0 15px 0;
     font-size: 1.8rem;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    color: #ffffff;
 }
 
 .banner-legend ul {
@@ -110,6 +111,8 @@ body.dark {
     font-size: 1.1rem;
     display: flex;
     align-items: center;
+    color: #f5f5f5;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .banner-legend li::before {
@@ -122,7 +125,9 @@ body.dark {
 .banner-legend p {
     margin: 0;
     font-style: italic;
-    opacity: 0.9;
+    opacity: 1;
+    color: #eeeeee;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 @media (max-width: 768px) {
@@ -192,14 +197,31 @@ body.dark {
 }
 
 .dropdown-content a {
-    color: black;
+    color: var(--primary-color);
     padding: 12px 16px;
     text-decoration: none;
     display: block;
+    font-weight: 500;
 }
 
 .dropdown-content a:hover {
     background-color: #f1f1f1;
+    color: var(--accent-color);
+}
+
+/* Dark mode dropdown */
+body.dark .dropdown-content {
+    background-color: #333;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.5);
+}
+
+body.dark .dropdown-content a {
+    color: #f4f4f4;
+}
+
+body.dark .dropdown-content a:hover {
+    background-color: #444;
+    color: var(--accent-color);
 }
 
 .nav-dropdown:hover .dropdown-content {
@@ -438,6 +460,26 @@ body.dark .product-card {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
+/* Dark mode quantity selector */
+body.dark .quantity-selector {
+    background-color: #444;
+    border-color: #666;
+}
+
+body.dark .qty-btn {
+    color: #fff;
+}
+
+body.dark .qty-btn:hover {
+    background-color: #555;
+    color: var(--accent-color);
+}
+
+body.dark .qty-input {
+    background-color: transparent;
+    color: #fff;
+}
+
 .qty-btn {
     background-color: transparent;
     border: none;
@@ -474,4 +516,29 @@ body.dark .product-card {
 .out-of-stock {
     color: red;
     font-weight: bold;
+}
+
+/* Navbar Icons Styling */
+.icon-link {
+    color: #ecf0f1;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.icon-link:hover {
+    color: var(--accent-color);
+}
+
+.nav-dropdown>.material-symbols-outlined {
+    cursor: pointer;
+    color: #ecf0f1;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.nav-dropdown:hover>.material-symbols-outlined {
+    color: var(--accent-color);
 }
